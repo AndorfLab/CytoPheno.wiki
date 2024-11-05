@@ -4,10 +4,12 @@ When uploading expression data and using default references in the Input Express
 Part 1 uses a simple median difference equation to return categorical marker definitions (e.g. CD4+, CCR7+, CD45RA+, CD19-) to the user. 
 Below, Equation 1 shows how the median differences are calculated. Equation 2 show how the resulting values are rescaled.   
 
-Median difference (per marker per cluster)= median expression cluster of interest-median expression reference clusters 
+
+
+$$Median difference (per marker per cluster)= median expression cluster of interest-median expression reference clusters$$
 (Equation 1)    
 
-Scale (per marker)=-1+((median difference-min(median difference))*(2))/max⁡〖(median difference)-min(median difference)〗 
+\[Scale(per marker)=-1+((median difference-min(median difference))*(2)) \over max⁡((median difference)-min(median difference))\]
 (Equation 2)
   
 This part includes three substeps that give the user flexibility in specifying their markers and equation parameters, as well as showing the user various plots depicting the underlying expression data and results.    
@@ -59,7 +61,7 @@ This part matches the marker definitions returned in Part 1 and the standardized
 
 Any time at least one marker from the inputted marker definition matches to a marker used to define a cell type in the Cell Ontology, a score is calculated. That score is a modification of the Jaccard similarity score and is shown in Equation 3.             
 
-Cell type matching score=(Intersection of Set 1 and Set 2 (only positives))/(Union of Set 1 and Set 2 (only positives) )-contradictions of Set 1 and Set 2 (positives and negatives)  ×0.25            
+$$Cell type matching score=(Intersection of Set 1 and Set 2 (only positives)) \over (Union of Set 1 and Set 2 (only positives) )-contradictions of Set 1 and Set 2 (positives and negatives)  ×0.25$$            
 
 Where Set 1 = Markers in the input definition and Set 2 = Markers in the reference definition         
 (Equation 3)              
