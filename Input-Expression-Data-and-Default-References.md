@@ -12,6 +12,7 @@ Scale (per marker)=-1+((median difference-min(median difference))*(2))/max⁡〖
   
 This part includes three substeps that give the user flexibility in specifying their markers and equation parameters, as well as showing the user various plots depicting the underlying expression data and results.    
 
+
 ## Step 1: Select markers used in analysis   
 Prior to running any analysis, the markers encompassed in the input are displayed to the user. Here the user has the option to edit any marker names or delete markers from subsequent analysis. It is recommended that only markers used in clustering are used in the subsequent cell type matching process.    
 To edit marker names, click on the marker in the ‘New marker names’ column. The marker name can now be changed. 
