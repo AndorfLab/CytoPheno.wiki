@@ -1,7 +1,9 @@
 Installation 
+```
 install.packages("devtools")
 library("devtools")
 install_github("something/here")
+```
 
 Prerequisites
 This tool requires several R packages to run. The code below can be used to download any R packages that are not already installed. 
