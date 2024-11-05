@@ -8,7 +8,7 @@ Welcome to the work-in-progress wiki!
 
 **Input Expression Data Tab** – Use when uploading post-clustered expression data into the application (Parts 1-3)  
 
-* **[Input Expression Data and Default References](google.com)** – Information about the application steps when using inputted expressed data and default (ontology) references
+* **[Input Expression Data and Default References](Input Expression Data and Default References)** – Information about the application steps when using inputted expressed data and default (ontology) references
   
 * **[Input Expression Data and Uploaded References](google.com)** – Information about the application steps when using inputted expressed data and uploaded (CSV file) references
   
