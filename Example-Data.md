@@ -14,10 +14,11 @@ The format of the original cell type-marker table (Supplementary Table 2 in the 
 More information about the required file formats can be found in the Side-Panel Uploads and Parameters section.   
 
 
+# Works Cited
 (1)	Kimmey, S. C.; Borges, L.; Baskar, R.; Bendall, S. C. Parallel Analysis of Tri-Molecular Biosynthesis with Cell Identity and Function in Single Cells. Nat. Commun. 2019, 10 (1), 1185. https://doi.org/10.1038/s41467-019-09128-7.    
 (2)	Spidlen, J.; Breuer, K.; Rosenberg, C.; Kotecha, N.; Brinkman, R. R. FlowRepository: A Resource of Annotated Flow Cytometry Datasets Associated with Peer-Reviewed Publications. Cytometry A 2012, 81A (9), 727–731. https://doi.org/10.1002/cyto.a.22106.     
-(3)	Dusoswa, S. A.; Verhoeff, J.; Garcia‐Vallejo, J. J. OMIP‐054: Broad Immune Phenotyping of Innate and Adaptive Leukocytes in the Brain, Spleen, and Bone Marrow of an Orthotopic Murine Glioblastoma Model by Mass Cytometry. Cytometry A 2019, 95 (4), 422–426. https://doi.org/10.1002/cyto.a.23725.
+(3)	Dusoswa, S. A.; Verhoeff, J.; Garcia‐Vallejo, J. J. OMIP‐054: Broad Immune Phenotyping of Innate and Adaptive Leukocytes in the Brain, Spleen, and Bone Marrow of an Orthotopic Murine Glioblastoma Model by Mass Cytometry. Cytometry A 2019, 95 (4), 422–426. https://doi.org/10.1002/cyto.a.23725.  
 (4)	Lee, H.-C.; Kosoy, R.; Becker, C. E.; Dudley, J. T.; Kidd, B. A. Automated Cell Type Discovery and Classification through Knowledge Transfer. Bioinformatics 2017, 33 (11), 1689–1695. https://doi.org/10.1093/bioinformatics/btx054.  
-(5)	Kotecha, N.; Krutzik, P. O.; Irish, J. M. Web‐Based Analysis and Publication of Flow Cytometry Experiments. Curr. Protoc. Cytom. 2010, 53 (1). https://doi.org/10.1002/0471142956.cy1017s53.  
-(6)	Levine, J. H.; Simonds, E. F.; Bendall, S. C.; Davis, K. L.; Amir, E. D.; Tadmor, M. D.; Litvin, O.; Fienberg, H. G.; Jager, A.; Zunder, E. R.; Finck, R.; Gedman, A. L.; Radtke, I.; Downing, J. R.; Pe’er, D.; Nolan, G. P. Data-Driven Phenotypic Dissection of AML Reveals Progenitor-like Cells That Correlate with Prognosis. Cell 2015, 162 (1), 184–197. https://doi.org/10.1016/j.cell.2015.05.047.  
+(5)	Kotecha, N.; Krutzik, P. O.; Irish, J. M. Web‐Based Analysis and Publication of Flow Cytometry Experiments. Curr. Protoc. Cytom. 2010, 53 (1). https://doi.org/10.1002/0471142956.cy1017s53.    
+(6)	Levine, J. H.; Simonds, E. F.; Bendall, S. C.; Davis, K. L.; Amir, E. D.; Tadmor, M. D.; Litvin, O.; Fienberg, H. G.; Jager, A.; Zunder, E. R.; Finck, R.; Gedman, A. L.; Radtke, I.; Downing, J. R.; Pe’er, D.; Nolan, G. P. Data-Driven Phenotypic Dissection of AML Reveals Progenitor-like Cells That Correlate with Prognosis. Cell 2015, 162 (1), 184–197. https://doi.org/10.1016/j.cell.2015.05.047.    
 
