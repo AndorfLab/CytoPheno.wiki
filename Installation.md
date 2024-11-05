@@ -1,11 +1,15 @@
-Installation 
+# Installation 
+
+```
 install.packages("devtools")
 library("devtools")
 install_github("something/here")
+```
 
-Prerequisites
+# Prerequisites
 This tool requires several R packages to run. The code below can be used to download any R packages that are not already installed. 
 
+```
 # List of packages required
 required_packages <- c("reshape2", "dplyr", "tidyr", "stringr", "readxl", "zip", 
                        "heatmaply", "RColorBrewer", "ggridges", "scales", 
@@ -22,5 +26,6 @@ if(length(download_packages)) {
 
 # Check that all packages were installed and can be loaded into R
 lapply(required_packages, require, character.only = TRUE)
- 
+ ```
+
 Additionally, if the user is using default references, they must have an internet connection so all ontologies and Wikidata can be used.
