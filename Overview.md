@@ -1,4 +1,4 @@
-Welcome to the work-in-progress wiki!
+This wiki contains instructions for the application installation and example datasets to demonstrate the tool. Additionally, comprehensive documentation about each facet of the application is included. This information is broken down by which Part and reference type the 
 
 
 # Index
