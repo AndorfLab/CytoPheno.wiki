@@ -1,12 +1,20 @@
 # Installation 
 
+Currently, this tool can be downloaded directly from github with the install_github function from devtools.
+
 ```
+# Install devtools from CRAN
 install.packages("devtools")
+
+# Load it into R
 library("devtools")
+
+# Install the cell type naming application from github
 install_github("something/here")
 ```
 
 # Prerequisites
+
 This tool requires several R packages to run. The code below can be used to download any R packages that are not already installed. 
 
 ```
