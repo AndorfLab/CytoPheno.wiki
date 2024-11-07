@@ -6,12 +6,16 @@ By following these steps, users can upload expression data, standardize marker n
 # Part 1: Get marker definitions   
 Part 1 uses a median difference equation to generate categorical marker definitions (e.g., CD4+, CCR7+, CD45RA+, CD19-) for the user. The median difference is calculated using Equation 1. The resulting values are rescaled according to Equation 2.
 
-Equation 1:
-Median Difference (per marker per cluster) = Median Expression Cluster of Interest − Median Expression Reference Clusters 
+*Equation 1:*    
+```math
+\text{Median Difference (per marker per cluster)} = \text{Median Expression Cluster of Interest} − \text{Median Expression Reference Clusters} 
+```
 
-Equation 2:
-Scale (per marker) = −1 + (Median Difference − min(Median Difference)) × 2 / max(Median Difference) − min(Median Difference)
- 
+*Equation 2:*  
+```math  
+\text{Scale (per marker)} = \frac{−1 + (\text{Median Difference} − min(\text{Median Difference })) × \text{ 2}} {max(\text{Median Difference}) − min(\text{Median Difference})}
+```
+
 This part includes three substeps that provide flexibility in selecting markers, adjusting equation parameters, and visualizing underlying expression data and results.
 
 ## Step 1: Select markers used in analysis   
@@ -65,11 +69,14 @@ Users can download the matched terms in CSV format using the 'Download' button.
 Part 3 involves matching the marker definitions from Part 1 and the standardized marker terms from Part 2 with descriptive cell type names from the Cell Ontology.
 
 A score is calculated whenever at least one marker from the input matches a marker used to define a cell type in the Cell Ontology. The score is derived from a modified Jaccard similarity index, as shown in Equation 3.
-          
-Cell type matching score = (Intersection of Set 1 and Set 2 (only positives)) \over (Union of Set 1 and Set 2 (only positives)) -contradictions of Set 1 and Set 2 (positives and negatives) × 0.25          
+ 
+*Equation 3:*        
+```math      
+\text{Cell type matching score} = \frac{\text{Intersection of Set 1 and Set 2 (only positives)}} {\text{Union of Set 1 and Set 2 (only positives)}} - \text{Contradictions of Set 1 and Set 2 (positives and negatives) } × \text{ 0.25}                     
+```     
 
-Where Set 1 = Markers in the input definition and Set 2 = Markers in the reference definition         
-(Equation 3)              
+*Where Set 1 = Markers in the input definition and Set 2 = Markers in the reference definition*
+       
 
 This part includes only one substep that returns a data table showing all the matched cell type names.           
 
@@ -93,4 +100,4 @@ Three additional columns provide statistical metrics for evaluating the match:
 * Percentage of matched markers over the total markers in the input   
 * The matching score derived from Equation 3   
 
-The Download button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, CL cell types, matches, and contradictions.
+The 'Download' button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, CL cell types, matches, and contradictions.
