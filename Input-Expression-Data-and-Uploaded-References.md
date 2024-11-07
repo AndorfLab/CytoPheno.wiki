@@ -65,7 +65,7 @@ This step displays the results of the cell type matching process. The data frame
 
 Three additional columns provide statistical metrics for evaluating the match:   
 
-* Percentages of matched markers over the total markers in the CL cell type  
+* Percentages of matched markers over the total markers in the reference cell type  
 * Percentages of matched markers over the total markers in the input   
 * The matching scores derived from Equation 3  
 
