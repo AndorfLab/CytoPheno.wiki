@@ -68,7 +68,7 @@ Users can download the matched terms in CSV format using the 'Download' button.
 
 Part 3 involves matching the marker definitions from Part 1 and the standardized marker terms from Part 2 with descriptive cell type names from the Cell Ontology.
 
-A score is calculated whenever at least one marker from the input matches a marker used to define a cell type in the Cell Ontology. The score is derived from a modified Jaccard similarity index, as shown in Equation 3.
+A score is calculated whenever at least one marker from the input matches to a marker used to define a cell type in the Cell Ontology. The score is derived from a modified Jaccard similarity index, as shown in Equation 3.
  
 *Equation 3:*        
 ```math      
