@@ -1,4 +1,4 @@
-This wiki contains instructions for the application installation and example datasets to demonstrate the tool. Additionally, comprehensive documentation about each facet of the application is included. This information is broken down by which Part and reference type the 
+This wiki provides detailed instructions for installing the application, along with example datasets to showcase its functionality. It also includes comprehensive documentation covering every aspect of the application, organized by input and reference type for easy navigation.
 
 
 # Index
