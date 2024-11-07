@@ -2,9 +2,9 @@ This wiki contains instructions for the application installation and example dat
 
 
 # Index
-**[Installation](Installation)** – Installation instructions and R packages that are required to run the application  
+**[Installation](wiki/Installation)** – Installation instructions and R packages that are required to run the application  
 
-**[Example Data](Example Data)** – Example datasets that can be used to demonstrate the application   
+**[Example Data](wiki/Example Data)** – Example datasets that can be used to demonstrate the application   
 
 **Input Expression Data Tab** – Use when uploading post-clustered expression data into the application (Parts 1-3)  
 
