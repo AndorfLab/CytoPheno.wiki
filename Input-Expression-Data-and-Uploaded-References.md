@@ -1,7 +1,7 @@
 # Overview
 When uploading expression data and using uploaded references in the **Input Expression Data** tab, the tool guides users through two main parts and four substeps to match their data to descriptive cell type names. The process is outlined below.
 
-**Note**: Using uploaded references only impacts certain aspects of Part 2. Part 1 and its associated substeps (Step 1, Step 2, and Step 3) remain unchanged regardless of the reference type used.
+Note: Using uploaded references only impacts certain aspects of Part 2. Part 1 and its associated substeps (Step 1, Step 2, and Step 3) remain unchanged regardless of the reference type used.
 
 # Part 1: Get marker definitions   
 Part 1 uses a median difference equation to generate categorical marker definitions (e.g., CD4+, CCR7+, CD45RA+, CD19-) for the user. The median difference is calculated using Equation 1. The resulting values are rescaled according to Equation 2.
@@ -9,7 +9,7 @@ Part 1 uses a median difference equation to generate categorical marker definiti
 *Equation 1:*    
 ```math
 \text{Median Difference (per marker per cluster)} = \text{Median Expression Cluster of Interest} − \text{Median Expression Reference Clusters} 
-```
+```    
 
 *Equation 2:*  
 ```math  
@@ -54,43 +54,18 @@ A score is calculated whenever at least one marker from the input matches to a m
 This part includes only one substep that returns a data table showing all the matched cell type names.        
 
 ## Step 4: Match marker patterns to cell types
+This step displays the results of the cell type matching process. The data frame shows:  
 
-This step displays the results of the cell type matching process. The output data frame includes:
+* Input clusters  
+* Matched reference cell type names   
+* The markers present in the input clusters     
+* The markers present in the matched reference cell types      
+* Contradictions, which encompass markers in the input that directly contradict those in the reference cell type   
 
- the input cluster and the corresponding matched cell type name. Additionally, the data frame provides the following columns:
+Three additional columns provide statistical metrics for evaluating the match:   
 
-Markers in the input cluster
-Markers in the reference cell type
-Matched markers that appear in both the input cluster and the reference cell type
-The Contradictions column highlights any markers that are directly contradicted between the input and reference cell type (e.g., if the input is CD4+ and the reference cell type is CD4-, CD4 would be marked as a contradiction).
+* Percentage of matched markers over the total markers in the reference cell type      
+* Percentage of matched markers over the total markers in the input      
+* The matching score derived from Equation 3     
 
-The final three columns provide statistical values to quantify the strength of the match:
-
-Percentage of matched markers relative to the markers in the reference cell type
-Percentage of matched markers relative to the markers in the input cluster
-The Similarity Score, calculated as described in Equation 3
-At the bottom of the page, the Download button allows you to export a CSV file containing all of the above data. The downloaded CSV also includes additional columns that show the total number of markers in the input, the reference cell type, the matches, and any contradictions.
-
-
-
-## Step 6: Match marker patterns to cell types     
-This step displays the results of the cell type matching process. The data frame shows:
-
-* Input clusters
-* Matched CL cell type names
-* CL identification terms
-* Descriptions of the matched cell types
-* The markers present in the input clusters   
-* The markers present in the matched CL cell types   
-* Contradictions, where markers in the input differ from those in the CL cell type
-* Wikidata identification terms
-
-Both CL and Wikidata terms are clickable and lead to their respective web pages.   
-
-Three additional columns provide statistical metrics for evaluating the match:
-
-* Percentage of matched markers over the total markers in the CL cell type  
-* Percentage of matched markers over the total markers in the input   
-* The matching score derived from Equation 3   
-
-The 'Download' button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, CL cell types, matches, and contradictions.
+The 'Download' button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, reference cell types, matches, and contradictions.   
