@@ -1,1 +1,3 @@
-g
+When uploading expression data and using uploaded references in the **Input Expression Data** tab, the tool guides the user through two main parts and four substeps to match the data to descriptive cell type names. The process is outlined below.
+
+**Note**: Using uploaded references only impacts certain aspects of **Part 2**. **Part 1** and its associated substeps (Step 1, Step 2, and Step 3) remain unchanged regardless of the reference type used.
