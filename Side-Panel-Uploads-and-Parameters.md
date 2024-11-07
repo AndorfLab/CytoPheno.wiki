@@ -15,7 +15,7 @@ The user can choose between two options for the descriptive cell type reference:
    * Name: The cell type identifier  
    * Markers: The protein marker names with associated qualifiers (‘positive’, ‘negative’, ‘low’, ‘high’, ‘+’, ‘++’, ‘-’). Markers and qualifiers should be separated by commas (`,`).    
 
-An example marker-cell type reference file is available within the application (click ‘Download Example’ above the file upload box). This file can also be downloaded from GitHub [here](#).   
+An example marker-cell type reference file is available within the application (click ‘Download Example’ above the file upload box) and on this Github page (within the 'Example Data' folder). More information about this example data set can be found [[here|Example Data]].  
 
 ## Return Top Matches per Cluster  
 Use this slider to specify the number of top matches (1-10) to return per cluster. Matches will be ordered by the modified Jaccard similarity score. 
@@ -37,7 +37,7 @@ The input file should include the cells (as rows) and markers (as columns) used 
 
 For example, if 40 markers were used to define 50,000 cells, the CSV file should contain expression values for 50,000 rows and 41 columns (40 markers + the cluster column).     
 
-An example expression input file is available within the application (click ‘Download Example’ above the file upload box). This file can also be downloaded from GitHub [here].   
+An example expression input file is available within the application (click ‘Download Example’ above the file upload box) and on this Github page (within the 'Example Data' folder). More information about this example data set can be found [[here|Example Data]].  
 
 ## Select Hyperbolic Arcsine (Arcsinh) Transformation  
 The Arcsinh transformation is widely used in cytometry to bring data closer to a normal distribution while handling zeros and negative values. It is recommended for use before downstream cytometry analysis.    
@@ -111,9 +111,3 @@ Some proteins and cell type names are species-specific within ontologies. Theref
 
 ## Select Cell Type Ontology(s)  
 When using Default References, specify the cell type ontology. The primary source should be the 'Cell Ontology', which contains hundreds of cell types with marker definitions. The 'Provisional Cell Ontology' can also be optionally included, containing cell types that are currently only provisionally defined but may still be useful.   
-
-# Use Uploaded Reference
-
-## Upload Reference File  
-
-
