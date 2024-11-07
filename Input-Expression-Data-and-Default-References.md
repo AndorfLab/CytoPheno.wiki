@@ -10,6 +10,7 @@ Part 1 uses a median difference equation to generate categorical marker definiti
 ```math
 \text{Median Difference (per marker per cluster)} = \text{Median Expression Cluster of Interest} − \text{Median Expression Reference Clusters} 
 ```     
+$$ $$
 
 *Equation 2:*  
 ```math  
