@@ -89,15 +89,15 @@ This step displays the results of the cell type matching process. The data frame
 * Descriptions of the matched cell types
 * The markers present in the input clusters   
 * The markers present in the matched CL cell types   
-* Contradictions, where markers in the input differ from those in the CL cell type
-* Wikidata identification terms
+* Contradictions, which encompass markers in the input that directly contradict those in the reference cell type     
+* Wikidata identification terms    
 
 Both CL and Wikidata terms are clickable and lead to their respective web pages.   
 
 Three additional columns provide statistical metrics for evaluating the match:
 
-* Percentage of matched markers over the total markers in the CL cell type  
-* Percentage of matched markers over the total markers in the input   
-* The matching score derived from Equation 3   
+* Percentages of matched markers over the total markers in the CL cell type  
+* Percentages of matched markers over the total markers in the input   
+* The matching scores derived from Equation 3   
 
 The 'Download' button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, CL cell types, matches, and contradictions.
