@@ -1,78 +1,96 @@
-When uploading expression data and using default references in the Input Expression Data tab, the tool takes the user through three parts and six substeps to ultimately match to descriptive cell type names. Those parts and substeps are outlined below.
+# Overview
+When uploading expression data and using default references in the **Input Expression Data** tab, the tool guides users through three main parts and six substeps to match their data to descriptive cell type names. These parts and steps are outlined below.    
+
+By following these steps, users can upload expression data, standardize marker names, and match cell types using the Cell Ontology to generate detailed, descriptive cell type labels    
 
 # Part 1: Get marker definitions   
-Part 1 uses a simple median difference equation to return categorical marker definitions (e.g. CD4+, CCR7+, CD45RA+, CD19-) to the user. 
-Below, Equation 1 shows how the median differences are calculated. Equation 2 show how the resulting values are rescaled.   
+Part 1 uses a median difference equation to generate categorical marker definitions (e.g., CD4+, CCR7+, CD45RA+, CD19-) for the user. The median difference is calculated using Equation 1. The resulting values are rescaled according to Equation 2.
 
+Equation 1:
+Median Difference (per marker per cluster) = Median Expression Cluster of Interest − Median Expression Reference Clusters 
 
-
-$$Median difference (per marker per cluster)= median expression cluster of interest-median expression reference clusters$$
-(Equation 1)    
-
-\[Scale(per marker)=-1+((median difference-min(median difference))*(2)) \over max⁡((median difference)-min(median difference))\]
-(Equation 2)
-  
-This part includes three substeps that give the user flexibility in specifying their markers and equation parameters, as well as showing the user various plots depicting the underlying expression data and results.    
-
+Equation 2:
+Scale (per marker) = −1 + (Median Difference − min(Median Difference)) × 2 / max(Median Difference) − min(Median Difference)
+ 
+This part includes three substeps that provide flexibility in selecting markers, adjusting equation parameters, and visualizing underlying expression data and results.
 
 ## Step 1: Select markers used in analysis   
-Prior to running any analysis, the markers encompassed in the input are displayed to the user. Here the user has the option to edit any marker names or delete markers from subsequent analysis. It is recommended that only markers used in clustering are used in the subsequent cell type matching process.    
+Before running any analysis, all markers present in the input data are displayed. The user has the option to edit marker names or remove markers from further analysis. It’s recommended that only the markers used in clustering be included for cell type matching.   
 
-To edit marker names, click on the marker in the ‘New marker names’ column. The marker name can now be changed. 
+* Edit Marker Names: Click on the marker in the 'New Marker Names' column to change the name.   
 
-To delete marker names, click on the row with the marker you want to delete. Multiple rows can be clicked. Once the marker(s) that you wish to be deleted are highlighted, click on the ‘Delete marker(s)’ button at the bottom of the screen. Note that there is no ‘undo’ button. If you delete a marker by mistake, you must ‘reset’ the tool on the sidebar and start over.    
+* Delete Markers: Select the row containing the marker(s) to delete. Multiple rows can be selected at once. Once the desired markers are highlighted, click 'Delete Marker(s)' at the bottom. Note: Deleting markers is irreversible unless you reset the tool via the sidebar.
 
-## Step 2: Change Median Difference Equation parameters    
-This step shows the results of the Median Difference Equation. Each parameter can be easily changed through the sidebar, which will immediately update the results. After this step, the parameters cannot be changed, although individual overrides can still occur in Step 3.  
+## Step 2: Adjust Median Difference Equation Parameters
+This step shows the results of the Median Difference Equation. Users can modify equation parameters via the sidebar, with changes reflected immediately in the results. After this step, parameters cannot be further adjusted, but individual overrides can still be made in Step 3.
 
-The median difference equation results in a data frame of X rows and Y columns, where X is equal to the inputted clusters and Y is equal to the used markers. The application shows these results graphically, by color coding positives (green), negatives (purple), and nulls (white). A heatmap of the continuous median difference equation results is also displayed, which shows the scaled median differences prior to categorical cutoffs being used.    
-   
-Additional plots depict the underlying expression data. A heatmap shows the median expression values and a density plot shows the distribution of values for each cluster, as well as for all clusters combined. Other figures show the maximum and minimum median expression across clusters for each marker. This is included because these values are used when designating markers as entirely positive or null across all clusters (see Median Difference Equation Parameters below). Likewise, the final figure shows standard deviation values for each marker, which is similarly used when designated markers as completely positive or null.    
+The median difference results are displayed as a data frame, where the rows correspond to the input clusters and the columns represent the markers. The values are color-coded: positives (green), negatives (purple), and nulls (white). A heatmap displays the continuous results, showing scaled median differences before categorical cutoffs are applied.
 
-The dimensions of the plots, as well as label text size, can be edited with slider bars at the bottom of the application. The heatmaps are also interactive. Hoovering the cursor over any section will reveal the row, column, and value of that rectangle. Additionally, the user can click and drag the cursor across regions to zoom in on that section. Buttons that allow the user to more generally zoom in and out, pan, and reset the plot can be found on the top right of the plot. Notably, the ‘camera’ button can be clicked to download the plot as a png file.     
-It was not possible to make the density plot interactive, but the user can still right click on the figure to copy or save the plot for off-application usage.     
+Additional plots depict the underlying expression data. A heatmap shows the median expression values and a density plot shows the distribution of values for each cluster, as well as for all clusters combined. Other figures show the maximum and minimum median expression across clusters for each marker. This is included because these values are used when designating markers as entirely positive or null across all clusters. Likewise, the final figure shows standard deviation values for each marker, which is similarly used when designated markers as completely positive or null.    
 
-## Step 3: Override median difference equation results           
-This step allows the user to override any specific outputs from the median different equation.         
-Specifically, Step 3 shows most of the same plots that were outputted in the Step 2. However, while the first figure still shows the categorical results of the median difference equation, it is now depicted through an editable data frame. This data frame still color codes positives (green), negatives (purple), and nulls (white). For each marker and cluster combination, the designation can be changed by clicking the box and deleting the value, followed by adding either a positive (‘+’), negative (‘-‘), or null (‘ ’) designation.   
-      
-At the bottom of the page, a ‘download’ button can be pressed to download a ZIP folder containing multiple CSV files. These files show the marker difference equation results in different formats. The files also reflect what the current editable data frame depicts as the results, so any edits to that data frame will immediately change the CSV files.             
+The dimensions and label sizes of the plots can be adjusted via slider bars at the bottom. Heatmaps are interactive — hovering over any section reveals the row, column, and value, and users can zoom in on specific areas. These plots can also be downloaded as PNG files using the camera icon. Density plots are not interactive, but users can right-click to copy or save them.
 
-# Part 2: Get standardized marker names               
-This part attempts to standardize the user’s inputted marker syntax and find the synonymous ontology terms. Specifically, the goal is to match the inputted marker to a Protein Ontology term, although in some cases Gene Ontology terms are used for specific protein complexes.              
- 
-Besides the ontologies themselves, several additional resources are used to help resolve protein marker names that cannot be directly matched within ontologies. The two substeps also give the user an additional chance to edit marker names, as well as pick the final matched ontology terms that will be used for cell type matching.           
+## Step 3: Override median difference equation results  
+In this step, users can override the results from the median difference equation. The categorical results from Step 2 are shown in an editable data frame. Users can modify the designations for each marker-cluster combination by clicking the box and choosing either positive ('+'), negative ('-'), or null (' ').   
 
-## Step 4: Match markers to PRO/GO terms              
-During this step, all inputted markers go through a multistep workflow to find a matching ontology term. However, sometimes an inputted marker name will not match to an ontology term automatically. Step 4 returns those unmatched markers to the user, giving the user a chance to edit the marker names.               
+A 'Download' button at the bottom of the page allows users to export the results as a ZIP file containing multiple CSVs. These files reflect the current editable data frame, so any changes will be immediately reflected in the CSV exports.    
 
-The resulting data frame shows the user their original inputted marker name and any naming suggestions that the tool found. The last column of the data frame ‘Type new marker name’ is editable, giving the user the opportunity to type in a new name. These new marker names will then be inputted through the multistep reference workflow a second time to see if the edits were suitable enough to allow that marker to be matched to an ontology term.             
 
-## Step 5: Confirm matched marker terms               
-This step shows the results of the marker standardization process. The outputted data frame shows the original inputted marker name, the revised name (if applicable), and the matched Protein Ontology or Gene Ontology term. The PRO and GO terms are clickable and will take the user directly to the ontology page for that specific term. The final column, ‘Reference’, indicates to the user if that term in included within the Cell Ontology. Any markers that are not within the reference are automatically excluded from any subsequent steps.   
+# Part 2: Get standardized marker names      
+
+Part 2 focuses on standardizing the user’s marker names and mapping them to Protein Ontology (PRO) terms or, in some cases, Gene Ontology (GO) terms for protein complexes.    
+
+In addition to the ontologies themselves, the tool uses supplementary resources to resolve ambiguous or unrecognized markers. Two substeps allow users to edit marker names and confirm the matched ontology terms that will be used for cell type matching.   
+
+## Step 4: Match markers to PRO/GO terms   
+In this step, the inputted markers are processed through a multistep workflow to find matching ontology terms. If a marker cannot be automatically matched, the tool will return it to the user for manual name edits.    
+
+A data frame is displayed, showing the original marker names and any suggested names. The last column, 'Type New Marker Name', is editable, allowing users to propose new names. These new names will be reprocessed to check for matches within the multistep workflow.    
            
-Note that some inputted markers may match to multiple ontology terms. This can occur if the inputted name is listed as a synonym for multiple different proteins. This may occur when unspecific naming conventions are used. Additionally, an inputted marker may match to both a species specific and species non-specific identifier. Any ontology term begins with a ‘P’ (PR_P…) is species specific. Oftentimes specific-specific terms are not included within the Cell Ontology, but when they are it is suggested that they remain included.      
-         
-At this point any markers can be excluded from subsequent steps. Simply click on the marker, which will highlight the entire row in blue. Multiple markers can be clicked at once prior to clicking the ‘delete marker entry’ button at the bottom of the screen. Deleting markers cannot be undone.    
-The ‘download’ button at the bottom of the screen can be used to download a CSV file containing the inputted markers and matched standardized terms.     
+## Step 5: Confirm matched marker terms          
+This step displays the results of the marker standardization process. The data frame shows:   
+* Original marker names   
+* Revised marker names (if applicable)   
+* Matched PRO or GO terms, which are clickable for direct access to the ontology page     
+* Reference, which indicates whether the term is included in the Cell Ontology       
 
-# Part 3: Get cell type names          
-This part matches the marker definitions returned in Part 1 and the standardized marker terms returned in Part 2 with descriptive cell type names from the Cell Ontology.            
+If markers match to multiple ontology terms, the tool will list all possible matches. This can occur if an inputted name is unspecific and listed as a synonym for multiple different proteins. Additionally, an inputted marker may match to both a species specific and species non-specific identifier. Any ontology term that begins with a ‘P’ (PR_P…) is species specific. Oftentimes specific-specific terms are not included within the Cell Ontology, but when they are it is suggested that they remain included.    
 
-Any time at least one marker from the inputted marker definition matches to a marker used to define a cell type in the Cell Ontology, a score is calculated. That score is a modification of the Jaccard similarity score and is shown in Equation 3.             
+Markers not found in the Cell Ontology are excluded from subsequent steps. Additionally, any markers can be manually removed by selecting the row(s) and clicking 'Delete Marker Entry'. Deleting markers is irreversible.   
 
-$$Cell type matching score=(Intersection of Set 1 and Set 2 (only positives)) \over (Union of Set 1 and Set 2 (only positives) )-contradictions of Set 1 and Set 2 (positives and negatives)  ×0.25$$            
+Users can download the matched terms in CSV format using the 'Download' button.   
+
+# Part 3: Get cell type names
+
+Part 3 involves matching the marker definitions from Part 1 and the standardized marker terms from Part 2 with descriptive cell type names from the Cell Ontology.
+
+A score is calculated whenever at least one marker from the input matches a marker used to define a cell type in the Cell Ontology. The score is derived from a modified Jaccard similarity index, as shown in Equation 3.
+          
+Cell type matching score = (Intersection of Set 1 and Set 2 (only positives)) \over (Union of Set 1 and Set 2 (only positives)) -contradictions of Set 1 and Set 2 (positives and negatives) × 0.25          
 
 Where Set 1 = Markers in the input definition and Set 2 = Markers in the reference definition         
 (Equation 3)              
 
 This part includes only one substep that returns a data table showing all the matched cell type names.           
 
-## Step 6: Match marker patterns to cell types        
-This step shows the results of the cell type matching process. The outputted data frame shows the inputted cluster, the matched CL cell type name, the CL identification term, and the CL cell type description. Additionally, the data frame also includes columns that show the protein markers that were in the inputted cluster, the markers in the CL cell type, and the markers that were matched between the inputted cluster and CL cell type. The ‘Contradictions’ column shows any markers that were directly contradicted between the input and CL cell type (i.e. if the input was CD4+ and the CL cell type was CD4-, CD4 contradicted). The ‘Wikidata’ column shows the Wikidata identification term that corresponds to the matched cell type. Both the Wikidata and CL identification terms are also links that bring the user to the web page when clicked.         
-  
-The final three columns show statistical values that can be used to better quantify the strength of the match. One column shows the percentage of matched markers over the markers in the CL cell type, while another column shows the percentage of matched markers over the markers in the input. The final ‘Score’ column shows the similarity score explained above in Equation 3.         
-   
-The ‘download’ button at the bottom of the screen can be used to download a CSV file containing all of the above columns. The downloadable CSV contains additional columns that indicate the number of markers in the input, CL cell term, matches, and contradictions.         
+## Step 6: Match marker patterns to cell types     
+This step displays the results of the cell type matching process. The data frame shows:
 
-When uploading expression data and using default references in the Input Expression Data tab, the tool takes the user through three parts and six substeps to ultimately match to descriptive cell type names. Those parts and substeps are outlined below.           
+* Input clusters
+* Matched CL cell type names
+* CL identification terms
+* Descriptions of the matched cell types
+* The markers present in the input clusters   
+* The markers present in the matched CL cell types   
+* Contradictions, where markers in the input differ from those in the CL cell type
+* Wikidata identification terms
+
+Both CL and Wikidata terms are clickable and lead to their respective web pages.   
+
+Three additional columns provide statistical metrics for evaluating the match:
+
+* Percentage of matched markers over the total markers in the CL cell type  
+* Percentage of matched markers over the total markers in the input   
+* The matching score derived from Equation 3   
+
+The Download button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, CL cell types, matches, and contradictions.
