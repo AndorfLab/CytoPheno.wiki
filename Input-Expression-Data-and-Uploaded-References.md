@@ -10,6 +10,7 @@ Part 1 uses a median difference equation to generate categorical marker definiti
 ```math
 \text{Median Difference (per marker per cluster)} = \text{Median Expression Cluster of Interest} − \text{Median Expression Reference Clusters} 
 ```    
+   
 
 *Equation 2:*  
 ```math  
@@ -64,8 +65,8 @@ This step displays the results of the cell type matching process. The data frame
 
 Three additional columns provide statistical metrics for evaluating the match:   
 
-* Percentage of matched markers over the total markers in the reference cell type      
-* Percentage of matched markers over the total markers in the input      
-* The matching score derived from Equation 3     
+* Percentages of matched markers over the total markers in the CL cell type  
+* Percentages of matched markers over the total markers in the input   
+* The matching scores derived from Equation 3  
 
 The 'Download' button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, reference cell types, matches, and contradictions.   
