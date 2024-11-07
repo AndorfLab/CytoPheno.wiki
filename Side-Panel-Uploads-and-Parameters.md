@@ -1,5 +1,5 @@
 # Overview
-A
+This section provides detailed descriptions of the side panel uploads and changeable parameters within the application. 
 
 # Upload Expression File   
 The input file should include the cells (as rows) and markers (as columns) used in clustering. An additional column, labeled ‘Cluster’, should contain the cluster number to which each cell was assigned.    
