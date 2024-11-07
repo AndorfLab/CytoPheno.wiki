@@ -13,7 +13,7 @@ Part 1 uses a median difference equation to generate categorical marker definiti
 
 *Equation 2:*  
 ```math  
-\text{Scale (per marker)} = \frac{−1 + (\text{Median Difference} − min(\text{Median Difference })) × \text{ 2}} {max(\text{Median Difference}) − min(\text{Median Difference})}
+\text{Scale (per marker)} = \frac{−1 + (\text{Median Difference} − min(\text{Median Difference })) × \text{ 2}} {max(\text{Median Difference}) − min(\text{Median Difference})}    
 ```
 
 This part includes three substeps that provide flexibility in selecting markers, adjusting equation parameters, and visualizing underlying expression data and results.
@@ -40,16 +40,18 @@ In this step, users can override the results from the median difference equation
 A 'Download' button at the bottom of the page allows users to export the results as a ZIP file containing multiple CSVs. These files reflect the current editable data frame, so any changes will be immediately reflected in the CSV exports.    
 
 # Part 2: Get cell type names    
-This part matches the marker definitions returned in Part 1 with descriptive cell type names from the uploaded reference file.
-Any time at least one marker from the inputted marker definition matches to a marker used to define a cell type in the reference, a score is calculated. That score is a modification of the Jaccard similarity score and is shown in Equation 3.
+This part matches the marker definitions returned in Part 1 with descriptive cell type names from the uploaded reference file.   
 
-Cell type matching score=(Intersection of Set 1 and Set 2 (only positives))/(Union of Set 1 and Set 2 (only positives) )-contradictions of Set 1 and Set 2 (positives and negatives)  ×0.25 
-
-Where Set 1 = Markers in the input definition and Set 2 = Markers in the reference definition
-(Equation 3)
-
-This part includes only one substep that returns a data table showing all the matched cell type names.   
-
+A score is calculated whenever at least one marker from the input matches to a marker used to define a cell type in the reference. The score is derived from a modified Jaccard similarity index, as shown in Equation 3.    
+ 
+*Equation 3:*        
+```math      
+\text{Cell type matching score} = \frac{\text{Intersection of Set 1 and Set 2 (only positives)}} {\text{Union of Set 1 and Set 2 (only positives)}} - \text{Contradictions of Set 1 and Set 2 (positives and negatives) } × \text{ 0.25}                     
+```       
+    
+*Where Set 1 = Markers in the input definition and Set 2 = Markers in the reference definition*     
+       
+This part includes only one substep that returns a data table showing all the matched cell type names.        
 
 ## Step 4: Match marker patterns to cell types
 
@@ -68,3 +70,27 @@ Percentage of matched markers relative to the markers in the reference cell type
 Percentage of matched markers relative to the markers in the input cluster
 The Similarity Score, calculated as described in Equation 3
 At the bottom of the page, the Download button allows you to export a CSV file containing all of the above data. The downloaded CSV also includes additional columns that show the total number of markers in the input, the reference cell type, the matches, and any contradictions.
+
+
+
+## Step 6: Match marker patterns to cell types     
+This step displays the results of the cell type matching process. The data frame shows:
+
+* Input clusters
+* Matched CL cell type names
+* CL identification terms
+* Descriptions of the matched cell types
+* The markers present in the input clusters   
+* The markers present in the matched CL cell types   
+* Contradictions, where markers in the input differ from those in the CL cell type
+* Wikidata identification terms
+
+Both CL and Wikidata terms are clickable and lead to their respective web pages.   
+
+Three additional columns provide statistical metrics for evaluating the match:
+
+* Percentage of matched markers over the total markers in the CL cell type  
+* Percentage of matched markers over the total markers in the input   
+* The matching score derived from Equation 3   
+
+The 'Download' button at the bottom allows users to export a CSV file containing all relevant data, including additional columns detailing the number of markers in the input, CL cell types, matches, and contradictions.
